@@ -1,0 +1,23 @@
+<body>
+  <h1>Quiz App</h1>
+  <div id="userInfo"></div>
+  <div id="quiz"></div>
+  <button id="submitBtn" style="display: none;">Submit</button>
+  <div id="result"></div>
+
+  <script src="script.js"></script>
+  <script>
+    const user = localStorage.getItem("user");
+    if (!user) {
+      window.location.href = "login.html"; // force login
+    } else {
+      document.getElementById("userInfo").innerHTML = 
+        `👤 Logged in as <b>${user}</b> <button onclick="logout()">Logout</button>`;
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
